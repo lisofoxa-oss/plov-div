@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Geburtstag in Plovdiv · немецкий с Альтаиром</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,500&family=Crimson+Pro:ital,wght@0,400;0,500;1,400&family=Caveat:wght@500;700&display=swap');
+
+:root {
+  --paper: #f4e8d4;
+  --paper-deep: #ead7b8;
+  --paper-edge: #d9c39a;
+  --terra: #c4633c;
+  --terra-deep: #9f4a25;
+  --plum: #6b3344;
+  --burgundy: #4a2030;
+  --ink: #3a2820;
+  --ink-soft: #5a4538;
+  --gold: #c89a5a;
+  --gold-soft: #e8c98f;
+  --teal: #4a7878;
+  --olive: #7a8458;
+  --shadow: rgba(58, 30, 20, 0.15);
+  --shadow-deep: rgba(58, 30, 20, 0.28);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { -webkit-text-size-adjust: 100%; }
+body {
+  font-family: 'Crimson Pro', Georgia, serif;
+  color: var(--ink);
+  min-height: 100vh;
+  padding: 14px 14px 60px;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(196, 99, 60, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(107, 51, 68, 0.08) 0%, transparent 50%),
+    linear-gradient(180deg, var(--paper) 0%, var(--paper-deep) 100%);
+  background-attachment: fixed;
+  position: relative;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 25% 35%, rgba(58, 30, 20, 0.035) 1px, transparent 1px),
+    radial-gradient(circle at 75% 65%, rgba(58, 30, 20, 0.025) 1px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
+  pointer-events: none;
+  z-index: 0;
+}
+.app { max-width: 480px; margin: 0 auto; position: relative; z-index: 1; }
+
+/* ===== HEADER ===== */
+header {
+  text-align: center;
+  padding: 18px 0 14px;
+  position: relative;
+}
+.stamp {
+  position: absolute;
+  top: 8px;
+  right: 4px;
+  width: 64px;
+  height: 64px;
+  border: 2px dashed var(--terra);
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transform: rotate(-12deg);
+  opacity: 0.78;
+  font-family: 'Fraunces', serif;
+  color: var(--terra-deep);
+}
+.stamp-num { font-size: 20px; font-weight: 700; line-height: 1; }
+.stamp-txt { font-size: 8.5px; letter-spacing: 1px; margin-top: 2px; }
+.kicker {
+  font-family: 'Caveat', cursive;
+  color: var(--terra);
+  font-size: 18px;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+}
+h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--burgundy);
+  font-size: 32px;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+}
+h1 .amp {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--terra);
+}
+.subtitle {
+  font-family: 'Caveat', cursive;
+  color: var(--ink-soft);
+  font-size: 19px;
+  margin-top: 8px;
+  font-weight: 500;
+}
+.divider-orn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 6px;
+  color: var(--terra);
+}
+.divider-orn::before, .divider-orn::after {
+  content: "";
+  height: 1px;
+  background: var(--terra);
+  flex: 1;
+  max-width: 60px;
+  opacity: 0.4;
+}
+.divider-orn span { font-size: 14px; }
+
+/* ===== TAB NAV ===== */
+nav {
+  display: flex;
+  gap: 5px;
+  overflow-x: auto;
+  padding: 8px 2px 14px;
+  scrollbar-width: none;
+  margin-bottom: 4px;
+}
+nav::-webkit-scrollbar { display: none; }
+.tab {
+  flex-shrink: 0;
+  padding: 8px 14px;
+  background: var(--paper);
+  border: 1.5px solid var(--paper-edge);
+  border-radius: 20px;
+  cursor: pointer;
+  font-family: 'Fraunces', serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft);
+  transition: all 0.25s;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+.tab:active { transform: scale(0.95); }
+.tab.active {
+  background: var(--burgundy);
+  color: var(--paper);
+  border-color: var(--burgundy);
+  box-shadow: 0 3px 10px var(--shadow-deep);
+}
+
+section { display: none; animation: fadeUp 0.5s ease-out; }
+section.active { display: block; }
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== STORY ===== */
+.intro-card {
+  background: var(--paper);
+  padding: 18px 18px 20px;
+  border-radius: 4px;
+  margin-bottom: 16px;
+  box-shadow:
+    0 2px 6px var(--shadow),
+    inset 0 0 0 1px var(--paper-edge);
+  position: relative;
+  font-family: 'Crimson Pro', serif;
+}
+.intro-card::before {
+  content: "✶";
+  position: absolute;
+  top: -12px;
+  left: 18px;
+  background: var(--burgundy);
+  color: var(--paper);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+.intro-card p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+}
+.intro-card p + p { margin-top: 10px; }
+.intro-card em {
+  font-family: 'Caveat', cursive;
+  font-style: normal;
+  color: var(--terra-deep);
+  font-size: 18px;
+}
+
+.stop {
+  background: var(--paper);
+  padding: 16px 16px 14px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px var(--shadow);
+  position: relative;
+  border-left: 3px solid var(--terra);
+}
+.stop-head {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+.stop-num {
+  font-family: 'Fraunces', serif;
+  font-size: 30px;
+  font-weight: 600;
+  color: var(--terra);
+  line-height: 1;
+  font-style: italic;
+}
+.stop-place-wrap { flex: 1; }
+.stop-place-de {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--burgundy);
+  font-size: 17px;
+  line-height: 1.2;
+}
+.stop-place-bg {
+  font-family: 'Caveat', cursive;
+  color: var(--ink-soft);
+  font-size: 16px;
+  margin-top: 2px;
+}
+.stop-text {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+.stop-text .de {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--terra-deep);
+}
+.stop-words {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px dashed var(--paper-edge);
+}
+.stop-word {
+  background: var(--gold-soft);
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: all 0.2s;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.stop-word:active { transform: scale(0.95); }
+.stop-word b {
+  font-family: 'Fraunces', serif;
+  color: var(--burgundy);
+  font-style: italic;
+}
+.stop-word .ru {
+  display: none;
+  margin-left: 4px;
+  color: var(--ink-soft);
+  font-family: 'Caveat', cursive;
+  font-size: 14px;
+}
+.stop-word.open .ru { display: inline; }
+.stop-word.open { background: var(--gold); color: white; }
+.stop-word.open b { color: white; }
+.stop-word.open .ru { color: rgba(255,255,255,0.92); }
+
+/* ===== FLASHCARDS ===== */
+.group-title {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--burgundy);
+  font-size: 18px;
+  margin: 18px 0 8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.group-title:first-child { margin-top: 4px; }
+.group-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(to right, var(--paper-edge), transparent);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.flash {
+  aspect-ratio: 1.05;
+  perspective: 800px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.flash-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.flash.flipped .flash-inner { transform: rotateY(180deg); }
+.flash-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  border-radius: 6px;
+  padding: 10px;
+  box-shadow: 0 3px 10px var(--shadow);
+}
+.flash-front {
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+}
+.flash-front .article {
+  font-family: 'Caveat', cursive;
+  color: var(--terra);
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+.flash-front .word {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--burgundy);
+  font-size: 19px;
+  line-height: 1.15;
+  word-break: break-word;
+}
+.flash-back {
+  background: linear-gradient(135deg, var(--terra) 0%, var(--terra-deep) 100%);
+  color: var(--paper);
+  transform: rotateY(180deg);
+}
+.flash-back .ru {
+  font-family: 'Crimson Pro', serif;
+  font-size: 17px;
+  font-weight: 500;
+  margin-bottom: 4px;
+}
+.flash-back .bg {
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  opacity: 0.9;
+}
+.hint-line {
+  font-family: 'Caveat', cursive;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 15px;
+  margin-bottom: 10px;
+  margin-top: 4px;
+}
+
+/* ===== NUMBERS ===== */
+.rule-card {
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  padding: 16px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.rule-title {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--burgundy);
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+.rule-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+.rule-row + .rule-row { border-top: 1px dashed var(--paper-edge); }
+.rule-num {
+  background: var(--burgundy);
+  color: var(--paper);
+  font-family: 'Fraunces', serif;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 13px;
+  min-width: 60px;
+  text-align: center;
+}
+.rule-arrow { color: var(--terra); font-weight: bold; }
+.rule-suf {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--terra-deep);
+  font-size: 17px;
+  font-weight: 600;
+}
+.rule-ex {
+  font-family: 'Caveat', cursive;
+  color: var(--ink-soft);
+  font-size: 16px;
+  margin-left: auto;
+}
+
+.except-card {
+  background: linear-gradient(135deg, rgba(200, 154, 90, 0.18), rgba(200, 154, 90, 0.05));
+  border: 1px solid var(--gold-soft);
+  padding: 14px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+}
+.except-title {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--burgundy);
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+.except-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+.except-item {
+  background: var(--paper);
+  padding: 8px 10px;
+  border-radius: 4px;
+  border-left: 2px solid var(--gold);
+}
+.except-item .n {
+  font-family: 'Fraunces', serif;
+  color: var(--terra);
+  font-weight: 600;
+  font-size: 14px;
+  font-style: italic;
+}
+.except-item .w {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--burgundy);
+  font-weight: 600;
+  font-size: 15px;
+  margin-left: 6px;
+}
+.except-item .nope {
+  display: block;
+  font-family: 'Caveat', cursive;
+  color: var(--ink-soft);
+  font-size: 13px;
+  text-decoration: line-through;
+  margin-top: 2px;
+}
+
+.num-practice {
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  padding: 16px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px var(--shadow);
+  margin-bottom: 12px;
+}
+.np-q {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--burgundy);
+  font-size: 17px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+.np-q .big {
+  font-size: 38px;
+  font-weight: 700;
+  display: block;
+  color: var(--terra);
+  font-style: normal;
+  margin: 6px 0;
+}
+.np-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.np-opt {
+  background: var(--paper);
+  border: 1.5px solid var(--paper-edge);
+  padding: 14px 8px;
+  border-radius: 6px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--burgundy);
+  cursor: pointer;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.np-opt:active { transform: scale(0.97); }
+.np-opt.correct {
+  background: var(--olive);
+  color: var(--paper);
+  border-color: var(--olive);
+}
+.np-opt.wrong {
+  background: var(--terra);
+  color: var(--paper);
+  border-color: var(--terra-deep);
+}
+.np-feedback {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  font-size: 17px;
+  min-height: 22px;
+  color: var(--ink-soft);
+}
+.np-feedback.good { color: var(--olive); }
+.np-feedback.bad { color: var(--terra-deep); }
+.np-next {
+  display: block;
+  margin: 12px auto 0;
+  background: var(--burgundy);
+  color: var(--paper);
+  border: none;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.np-next:active { transform: scale(0.97); }
+.np-progress {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  color: var(--ink-soft);
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+/* ===== WISHES ===== */
+.wish-intro {
+  font-family: 'Caveat', cursive;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 17px;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+.scenario {
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  padding: 16px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px var(--shadow);
+  margin-bottom: 14px;
+}
+.sc-situation {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--burgundy);
+  font-size: 16px;
+  text-align: center;
+  margin-bottom: 14px;
+  line-height: 1.4;
+  padding: 10px;
+  background: linear-gradient(135deg, rgba(200, 154, 90, 0.15), rgba(196, 99, 60, 0.08));
+  border-radius: 4px;
+}
+.sc-situation .quote {
+  font-family: 'Caveat', cursive;
+  color: var(--ink-soft);
+  font-size: 15px;
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+}
+.sc-options {
+  display: grid;
+  gap: 8px;
+}
+.sc-opt {
+  background: var(--paper);
+  border: 1.5px solid var(--paper-edge);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--burgundy);
+  font-size: 15.5px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.sc-opt .ru {
+  display: block;
+  font-family: 'Caveat', cursive;
+  font-style: normal;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+  margin-top: 3px;
+}
+.sc-opt:active { transform: scale(0.98); }
+.sc-opt.correct {
+  background: var(--olive);
+  color: var(--paper);
+  border-color: var(--olive);
+}
+.sc-opt.correct .ru { color: rgba(255,255,255,0.85); }
+.sc-opt.wrong {
+  background: rgba(196, 99, 60, 0.18);
+  border-color: var(--terra);
+  opacity: 0.7;
+}
+.sc-feedback {
+  margin-top: 10px;
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  text-align: center;
+  min-height: 20px;
+  color: var(--olive);
+}
+
+/* ===== QUIZ ===== */
+.quiz-start {
+  text-align: center;
+  padding: 30px 20px;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.quiz-start h2 {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--burgundy);
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+.quiz-start p {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+.btn-primary {
+  background: var(--burgundy);
+  color: var(--paper);
+  border: none;
+  padding: 12px 28px;
+  border-radius: 24px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 3px 10px var(--shadow-deep);
+  -webkit-tap-highlight-color: transparent;
+}
+.btn-primary:active { transform: scale(0.97); }
+
+.quiz-q {
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  padding: 18px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.q-progress {
+  text-align: center;
+  font-family: 'Caveat', cursive;
+  color: var(--terra);
+  font-size: 17px;
+  margin-bottom: 10px;
+}
+.q-bar {
+  height: 4px;
+  background: var(--paper-edge);
+  border-radius: 2px;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.q-bar-fill {
+  height: 100%;
+  background: var(--burgundy);
+  transition: width 0.4s ease;
+}
+.q-text {
+  font-family: 'Fraunces', serif;
+  color: var(--burgundy);
+  font-size: 17px;
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+.q-text .de {
+  font-style: italic;
+  color: var(--terra-deep);
+  font-weight: 600;
+}
+.q-hint {
+  font-family: 'Caveat', cursive;
+  color: var(--ink-soft);
+  font-size: 15px;
+  margin-bottom: 14px;
+}
+.q-options {
+  display: grid;
+  gap: 8px;
+}
+.q-opt {
+  background: var(--paper);
+  border: 1.5px solid var(--paper-edge);
+  padding: 12px 14px;
+  border-radius: 6px;
+  font-family: 'Crimson Pro', serif;
+  font-size: 15px;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.2s;
+  -webkit-tap-highlight-color: transparent;
+}
+.q-opt .de {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-weight: 600;
+  color: var(--burgundy);
+}
+.q-opt:active { transform: scale(0.98); }
+.q-opt.correct {
+  background: var(--olive);
+  color: var(--paper);
+  border-color: var(--olive);
+}
+.q-opt.correct .de { color: var(--paper); }
+.q-opt.wrong {
+  background: rgba(196, 99, 60, 0.2);
+  border-color: var(--terra);
+  opacity: 0.65;
+}
+.q-feedback {
+  margin-top: 10px;
+  font-family: 'Caveat', cursive;
+  font-size: 16px;
+  text-align: center;
+  min-height: 22px;
+}
+.q-feedback.good { color: var(--olive); }
+.q-feedback.bad { color: var(--terra-deep); }
+.q-next {
+  display: block;
+  margin: 12px auto 0;
+  background: var(--burgundy);
+  color: var(--paper);
+  border: none;
+  padding: 10px 24px;
+  border-radius: 20px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.q-next:active { transform: scale(0.97); }
+
+.quiz-result {
+  text-align: center;
+  padding: 24px 20px;
+  background: var(--paper);
+  border: 1px solid var(--paper-edge);
+  border-radius: 6px;
+  box-shadow: 0 2px 8px var(--shadow);
+}
+.result-score {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--terra);
+  font-size: 56px;
+  font-weight: 700;
+  line-height: 1;
+}
+.result-score-sub {
+  font-family: 'Caveat', cursive;
+  color: var(--ink-soft);
+  font-size: 17px;
+  margin: 4px 0 14px;
+}
+.result-msg {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--burgundy);
+  font-size: 18px;
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+.result-note {
+  font-family: 'Caveat', cursive;
+  color: var(--ink-soft);
+  font-size: 16px;
+  margin-bottom: 18px;
+  line-height: 1.4;
+}
+.btn-secondary {
+  background: transparent;
+  color: var(--burgundy);
+  border: 1.5px solid var(--burgundy);
+  padding: 10px 22px;
+  border-radius: 20px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ===== CELEBRATION OVERLAY ===== */
+.celebrate {
+  position: fixed;
+  inset: 0;
+  background: rgba(58, 30, 20, 0.85);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+  padding: 20px;
+  animation: fadeIn 0.4s;
+}
+.celebrate.show { display: flex; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.celebrate-card {
+  background: var(--paper);
+  padding: 26px 22px;
+  border-radius: 8px;
+  max-width: 360px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+.celebrate-card::before, .celebrate-card::after {
+  content: "✶";
+  position: absolute;
+  font-size: 22px;
+  color: var(--terra);
+}
+.celebrate-card::before { top: -10px; left: 16px; }
+.celebrate-card::after { bottom: -10px; right: 16px; }
+.celebrate-title {
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  color: var(--burgundy);
+  font-size: 24px;
+  margin-bottom: 8px;
+  line-height: 1.2;
+}
+.celebrate-title .gold { color: var(--gold); }
+.celebrate-msg {
+  font-family: 'Caveat', cursive;
+  color: var(--ink);
+  font-size: 19px;
+  line-height: 1.45;
+  margin-bottom: 16px;
+}
+.celebrate-close {
+  background: var(--burgundy);
+  color: var(--paper);
+  border: none;
+  padding: 10px 22px;
+  border-radius: 20px;
+  font-family: 'Fraunces', serif;
+  font-style: italic;
+  font-size: 15px;
+  cursor: pointer;
+}
+.confetti {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  animation: fall linear forwards;
+}
+@keyframes fall {
+  to { transform: translateY(110vh) rotate(720deg); opacity: 0; }
+}
+
+footer {
+  text-align: center;
+  margin-top: 28px;
+  padding: 18px 0 4px;
+  font-family: 'Caveat', cursive;
+  color: var(--ink-soft);
+  font-size: 16px;
+  opacity: 0.7;
+}
+footer .heart { color: var(--terra); }
+
+@media (min-width: 380px) {
+  h1 { font-size: 36px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="stamp">
+    <div class="stamp-num">29</div>
+    <div class="stamp-txt">PLOVDIV</div>
+  </div>
+  <div class="kicker">~ ein kleiner Spaziergang ~</div>
+  <h1>Geburtstag<br><span class="amp">in</span> Plovdiv</h1>
+  <div class="subtitle">немецкие слова через старый город</div>
+  <div class="divider-orn"><span>✦</span></div>
+</header>
+
+<nav id="tabs">
+  <div class="tab active" data-target="story">Прогулка</div>
+  <div class="tab" data-target="cards">Карточки</div>
+  <div class="tab" data-target="numbers">Числа</div>
+  <div class="tab" data-target="wishes">Поздравления</div>
+  <div class="tab" data-target="quiz">Тест</div>
+</nav>
+
+<!-- ===== STORY ===== -->
+<section id="story" class="active">
+  <div class="intro-card">
+    <p>В почтовый ящик приходит открытка с пловдивским штемпелем. На ней — одна строчка по-немецки: <em>Du bist eingeladen!</em></p>
+    <p>Пловдив утром — терракотовый, тёплый, пахнет розами и кофе. Сегодня у кого-то <em>der Geburtstag</em>, и весь старый город вписан в этот день. Пройди шесть остановок — и каждая принесёт по слову.</p>
+  </div>
+
+  <!-- Stop 1 -->
+  <div class="stop">
+    <div class="stop-head">
+      <div class="stop-num">I.</div>
+      <div class="stop-place-wrap">
+        <div class="stop-place-de">Der Bahnhof</div>
+        <div class="stop-place-bg">централна гара · вокзал</div>
+      </div>
+    </div>
+    <div class="stop-text">
+      Поезд из Софии тормозит у пловдивского вокзала. В руках открытка: <span class="de">«Du bist eingeladen zum Geburtstag!»</span> — «Ты приглашена на день рождения!». Кто-то в этом городе ждёт. Кто — пока загадка.
+    </div>
+    <div class="stop-words">
+      <span class="stop-word"><b>einladen</b><span class="ru">— приглашать (каня)</span></span>
+      <span class="stop-word"><b>der Geburtstag</b><span class="ru">— день рождения (рожден ден)</span></span>
+    </div>
+  </div>
+
+  <!-- Stop 2 -->
+  <div class="stop">
+    <div class="stop-head">
+      <div class="stop-num">II.</div>
+      <div class="stop-place-wrap">
+        <div class="stop-place-de">Die Altstadt</div>
+        <div class="stop-place-bg">Стария град · старый город</div>
+      </div>
+    </div>
+    <div class="stop-text">
+      На брусчатке вверх по холму — <span class="de">das Mädchen</span> и <span class="de">der Junge</span>. Они <span class="de">lachen</span> так, что слышно за квартал. Девочка машет: «Привет! Мы тоже идём туда. Иди с нами!»
+    </div>
+    <div class="stop-words">
+      <span class="stop-word"><b>das Mädchen</b><span class="ru">— девочка (момиче)</span></span>
+      <span class="stop-word"><b>der Junge</b><span class="ru">— мальчик (момче)</span></span>
+      <span class="stop-word"><b>lachen</b><span class="ru">— смеяться (смея се)</span></span>
+    </div>
+  </div>
+
+  <!-- Stop 3 -->
+  <div class="stop">
+    <div class="stop-head">
+      <div class="stop-num">III.</div>
+      <div class="stop-place-wrap">
+        <div class="stop-place-de">Kapana</div>
+        <div class="stop-place-bg">Капана · квартал художников</div>
+      </div>
+    </div>
+    <div class="stop-text">
+      Капана — лабиринт мастерских. Глиняные коты, керамика, рисованные открытки. Здесь выбирают <span class="de">das Geschenk</span>. И подружки шепчут: вечером будет <span class="de">die Überraschung</span> — никто не должен знать заранее.
+    </div>
+    <div class="stop-words">
+      <span class="stop-word"><b>das Geschenk</b><span class="ru">— подарок (подарък)</span></span>
+      <span class="stop-word"><b>die Überraschung</b><span class="ru">— сюрприз (изненада)</span></span>
+    </div>
+  </div>
+
+  <!-- Stop 4 -->
+  <div class="stop">
+    <div class="stop-head">
+      <div class="stop-num">IV.</div>
+      <div class="stop-place-wrap">
+        <div class="stop-place-de">Nebet Tepe</div>
+        <div class="stop-place-bg">Небет тепе · холм над городом</div>
+      </div>
+    </div>
+    <div class="stop-text">
+      С Небет тепе Пловдив весь как на ладони — крыши, минарет, амфитеатр вдалеке. Ветер тёплый. Вот это слово: <span class="de">glücklich</span>. И все собираются <span class="de">feiern</span> — праздновать до поздна.
+    </div>
+    <div class="stop-words">
+      <span class="stop-word"><b>glücklich</b><span class="ru">— счастливый (щастлив)</span></span>
+      <span class="stop-word"><b>feiern</b><span class="ru">— праздновать (празнувам)</span></span>
+    </div>
+  </div>
+
+  <!-- Stop 5 -->
+  <div class="stop">
+    <div class="stop-head">
+      <div class="stop-num">V.</div>
+      <div class="stop-place-wrap">
+        <div class="stop-place-de">Das antike Theater</div>
+        <div class="stop-place-bg">Античен театър · римский амфитеатр</div>
+      </div>
+    </div>
+    <div class="stop-text">
+      На каменных рядах амфитеатра именинник рассказывает: утром у него была <span class="de">die Prüfung</span>. <span class="de">Die Note</span> — отличная. Это и есть настоящий <span class="de">der Erfolg</span> — и поэтому сегодня вдвойне праздник.
+    </div>
+    <div class="stop-words">
+      <span class="stop-word"><b>die Prüfung</b><span class="ru">— экзамен (изпит)</span></span>
+      <span class="stop-word"><b>die Note</b><span class="ru">— оценка (оценка)</span></span>
+      <span class="stop-word"><b>der Erfolg</b><span class="ru">— успех (успех)</span></span>
+    </div>
+  </div>
+
+  <!-- Stop 6 -->
+  <div class="stop">
+    <div class="stop-head">
+      <div class="stop-num">VI.</div>
+      <div class="stop-place-wrap">
+        <div class="stop-place-de">Die Feier</div>
+        <div class="stop-place-bg">Празникът · праздник</div>
+      </div>
+    </div>
+    <div class="stop-text">
+      Вечер. Свет фонарей по плющу. Все собрались — и Алиса <span class="de">teilnimmt</span>: участвует, поёт, поднимает бокал. Каждый говорит своё: <span class="de">Alles Gute! · Viel Spaß! · Viel Glück! · Herzlichen Glückwunsch!</span>
+    </div>
+    <div class="stop-words">
+      <span class="stop-word"><b>teilnehmen</b><span class="ru">— участвовать (участвам)</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLASHCARDS ===== -->
+<section id="cards">
+  <div class="hint-line">~ нажми на карточку, чтобы перевернуть ~</div>
+
+  <div class="group-title">Люди и эмоции</div>
+  <div class="cards" id="cards-people"></div>
+
+  <div class="group-title">Праздник</div>
+  <div class="cards" id="cards-feast"></div>
+
+  <div class="group-title">Учёба и успех</div>
+  <div class="cards" id="cards-study"></div>
+
+  <div class="group-title">Действия</div>
+  <div class="cards" id="cards-verbs"></div>
+</section>
+
+<!-- ===== NUMBERS ===== -->
+<section id="numbers">
+  <div class="rule-card">
+    <div class="rule-title">Правило · числителни редни</div>
+    <div class="rule-row">
+      <div class="rule-num">1 — 19</div>
+      <div class="rule-arrow">→</div>
+      <div class="rule-suf">+ te</div>
+      <div class="rule-ex">vier → vierte</div>
+    </div>
+    <div class="rule-row">
+      <div class="rule-num">20+</div>
+      <div class="rule-arrow">→</div>
+      <div class="rule-suf">+ ste</div>
+      <div class="rule-ex">zwanzig → zwanzigste</div>
+    </div>
+  </div>
+
+  <div class="except-card">
+    <div class="except-title">Запомни — исключения</div>
+    <div class="except-grid">
+      <div class="except-item"><span class="n">1.</span><span class="w">erste</span><span class="nope">не einste</span></div>
+      <div class="except-item"><span class="n">3.</span><span class="w">dritte</span><span class="nope">не dreite</span></div>
+      <div class="except-item"><span class="n">7.</span><span class="w">siebte</span><span class="nope">не siebente</span></div>
+      <div class="except-item"><span class="n">8.</span><span class="w">achte</span><span class="nope">с одной t</span></div>
+    </div>
+  </div>
+
+  <div class="num-practice" id="num-practice">
+    <div class="np-progress" id="np-progress">~ 0 из 8 ~</div>
+    <div class="np-q" id="np-q"></div>
+    <div class="np-options" id="np-opts"></div>
+    <div class="np-feedback" id="np-fb"></div>
+    <button class="np-next" id="np-next" style="display:none;">дальше →</button>
+  </div>
+</section>
+
+<!-- ===== WISHES ===== -->
+<section id="wishes">
+  <div class="wish-intro">подбери поздравление к ситуации<br>— что бы ты сказала?</div>
+  <div id="scenarios-wrap"></div>
+</section>
+
+<!-- ===== QUIZ ===== -->
+<section id="quiz">
+  <div id="quiz-content"></div>
+</section>
+
+<footer>
+  собрано в Пловдиве и в твоём блокноте <span class="heart">✶</span>
+</footer>
+</div>
+
+<!-- celebration overlay -->
+<div class="celebrate" id="celebrate">
+  <div class="celebrate-card">
+    <div class="celebrate-title" id="celebrate-title">Herzlichen <span class="gold">Glückwunsch!</span></div>
+    <div class="celebrate-msg" id="celebrate-msg"></div>
+    <button class="celebrate-close" id="celebrate-close">danke!</button>
+  </div>
+</div>
+
+<script>
+// ===== TAB NAVIGATION =====
+const tabs = document.querySelectorAll('.tab');
+const sections = document.querySelectorAll('section');
+tabs.forEach(t => {
+  t.addEventListener('click', () => {
+    tabs.forEach(x => x.classList.remove('active'));
+    sections.forEach(s => s.classList.remove('active'));
+    t.classList.add('active');
+    document.getElementById(t.dataset.target).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+});
+
+// ===== STORY: word reveal on tap =====
+document.querySelectorAll('.stop-word').forEach(w => {
+  w.addEventListener('click', () => w.classList.toggle('open'));
+});
+
+// ===== FLASHCARDS =====
+const wordGroups = {
+  people: [
+    { art: 'das', w: 'Mädchen', ru: 'девочка', bg: 'момиче' },
+    { art: 'der', w: 'Junge', ru: 'мальчик', bg: 'момче' },
+    { art: '', w: 'glücklich', ru: 'счастливый', bg: 'щастлив' },
+    { art: '', w: 'lachen', ru: 'смеяться', bg: 'смея се' }
+  ],
+  feast: [
+    { art: 'der', w: 'Geburtstag', ru: 'день рождения', bg: 'рожден ден' },
+    { art: 'das', w: 'Geschenk', ru: 'подарок', bg: 'подарък' },
+    { art: 'die', w: 'Überraschung', ru: 'сюрприз', bg: 'изненада' },
+    { art: '', w: 'feiern', ru: 'праздновать', bg: 'празнувам' }
+  ],
+  study: [
+    { art: 'die', w: 'Prüfung', ru: 'экзамен', bg: 'изпит' },
+    { art: 'die', w: 'Note', ru: 'оценка', bg: 'оценка' },
+    { art: 'der', w: 'Erfolg', ru: 'успех', bg: 'успех' }
+  ],
+  verbs: [
+    { art: '', w: 'einladen', ru: 'приглашать', bg: 'каня' },
+    { art: '', w: 'teilnehmen', ru: 'участвовать', bg: 'участвам' }
+  ]
+};
+
+function buildCards(groupId, items) {
+  const grid = document.getElementById('cards-' + groupId);
+  items.forEach(item => {
+    const flash = document.createElement('div');
+    flash.className = 'flash';
+    flash.innerHTML = `
+      <div class="flash-inner">
+        <div class="flash-face flash-front">
+          ${item.art ? `<div class="article">${item.art}</div>` : ''}
+          <div class="word">${item.w}</div>
+        </div>
+        <div class="flash-face flash-back">
+          <div class="ru">${item.ru}</div>
+          <div class="bg">${item.bg}</div>
+        </div>
+      </div>`;
+    flash.addEventListener('click', () => flash.classList.toggle('flipped'));
+    grid.appendChild(flash);
+  });
+}
+Object.keys(wordGroups).forEach(k => buildCards(k, wordGroups[k]));
+
+// ===== NUMBERS PRACTICE =====
+const numQuestions = [
+  { n: 1, q: 'Как сказать "первый"?', opts: ['einste', 'erste', 'einte'], correct: 1, hint: 'исключение!' },
+  { n: 5, q: 'Какое окончание для "пятый"?', opts: ['fünfste', 'fünfte', 'fünfen'], correct: 1, hint: '5 это меньше 19, значит... + te' },
+  { n: 3, q: 'Как сказать "третий"?', opts: ['dreite', 'dritte', 'dreiste'], correct: 1, hint: 'исключение — без "ei"' },
+  { n: 22, q: 'Как сказать "двадцать второй"?', opts: ['zweiundzwanzigte', 'zweiundzwanzigste', 'zweiundzwanzig-te'], correct: 1, hint: '22 больше 20 → +ste' },
+  { n: 7, q: 'Как сказать "седьмой"?', opts: ['siebente', 'siebte', 'siebenste'], correct: 1, hint: 'исключение — короче, чем кажется' },
+  { n: 11, q: 'Как сказать "одиннадцатый"?', opts: ['elfste', 'elfte', 'elfen'], correct: 1, hint: '11 ≤ 19 → +te' },
+  { n: 30, q: 'Как сказать "тридцатый"?', opts: ['dreißigte', 'dreißigste', 'dreißig-er'], correct: 1, hint: '30 — это уже 20+ → +ste' },
+  { n: 8, q: 'Как сказать "восьмой"?', opts: ['achtte', 'achte', 'achste'], correct: 1, hint: 'исключение — пишем с одной t' }
+];
+let npIdx = 0, npAnswered = false;
+
+function renderNumQ() {
+  const q = numQuestions[npIdx];
+  document.getElementById('np-progress').textContent = `~ ${npIdx + 1} из ${numQuestions.length} ~`;
+  document.getElementById('np-q').innerHTML = `${q.q}<span class="big">${q.n}.</span>`;
+  const optsEl = document.getElementById('np-opts');
+  optsEl.innerHTML = '';
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('div');
+    btn.className = 'np-opt';
+    btn.textContent = opt;
+    btn.addEventListener('click', () => answerNumQ(i, btn));
+    optsEl.appendChild(btn);
+  });
+  document.getElementById('np-fb').textContent = '';
+  document.getElementById('np-fb').className = 'np-feedback';
+  document.getElementById('np-next').style.display = 'none';
+  npAnswered = false;
+}
+
+function answerNumQ(picked, btn) {
+  if (npAnswered) return;
+  npAnswered = true;
+  const q = numQuestions[npIdx];
+  const all = document.querySelectorAll('#np-opts .np-opt');
+  const fb = document.getElementById('np-fb');
+  if (picked === q.correct) {
+    btn.classList.add('correct');
+    fb.textContent = 'genau! ' + q.hint;
+    fb.className = 'np-feedback good';
+  } else {
+    btn.classList.add('wrong');
+    all[q.correct].classList.add('correct');
+    fb.textContent = 'не совсем — ' + q.hint;
+    fb.className = 'np-feedback bad';
+  }
+  const next = document.getElementById('np-next');
+  if (npIdx < numQuestions.length - 1) {
+    next.textContent = 'дальше →';
+  } else {
+    next.textContent = 'снова с начала ↻';
+  }
+  next.style.display = 'block';
+}
+
+document.getElementById('np-next').addEventListener('click', () => {
+  npIdx = (npIdx + 1) % numQuestions.length;
+  renderNumQ();
+});
+renderNumQ();
+
+// ===== WISHES SCENARIOS =====
+const scenarios = [
+  {
+    sit: 'Друг завтра сдаёт сложный экзамен.',
+    quote: '«Завтра у меня die Prüfung по математике...»',
+    correct: 'Viel Glück!',
+    correctRu: 'удачи!',
+    options: [
+      { de: 'Viel Glück!', ru: 'удачи!' },
+      { de: 'Viel Spaß!', ru: 'хорошо повеселиться' },
+      { de: 'Alles Gute!', ru: 'всего хорошего' }
+    ]
+  },
+  {
+    sit: 'У подруги сегодня день рождения. Самое сердечное.',
+    quote: '«Heute ist mein Geburtstag!»',
+    correct: 'Herzlichen Glückwunsch!',
+    correctRu: 'сердечные поздравления!',
+    options: [
+      { de: 'Viel Spaß!', ru: 'хорошо провести время' },
+      { de: 'Herzlichen Glückwunsch!', ru: 'сердечно поздравляю!' },
+      { de: 'Viel Glück!', ru: 'удачи' }
+    ]
+  },
+  {
+    sit: 'Подруга идёт на концерт, который давно ждала.',
+    quote: '«Я бегу на концерт!»',
+    correct: 'Viel Spaß!',
+    correctRu: 'хорошо повеселиться!',
+    options: [
+      { de: 'Alles Gute!', ru: 'всего хорошего' },
+      { de: 'Viel Spaß!', ru: 'приятно провести время!' },
+      { de: 'Herzlichen Glückwunsch!', ru: 'поздравляю' }
+    ]
+  },
+  {
+    sit: 'Знакомый уезжает учиться в другую страну. Доброе пожелание на всё сразу.',
+    quote: '«Прощай, я уезжаю на год...»',
+    correct: 'Alles Gute!',
+    correctRu: 'всего самого доброго!',
+    options: [
+      { de: 'Viel Spaß!', ru: 'весело отдохнуть' },
+      { de: 'Viel Glück!', ru: 'удачи' },
+      { de: 'Alles Gute!', ru: 'всего самого хорошего!' }
+    ]
+  },
+  {
+    sit: 'Друг получил отличную оценку — die Note 6 (по болгарской системе).',
+    quote: '«Шестёрка! Der Erfolg!»',
+    correct: 'Herzlichen Glückwunsch!',
+    correctRu: 'поздравляю от всего сердца!',
+    options: [
+      { de: 'Viel Glück!', ru: 'удачи' },
+      { de: 'Viel Spaß!', ru: 'веселись' },
+      { de: 'Herzlichen Glückwunsch!', ru: 'сердечные поздравления!' }
+    ]
+  }
+];
+
+function buildScenarios() {
+  const wrap = document.getElementById('scenarios-wrap');
+  scenarios.forEach((s, idx) => {
+    const sc = document.createElement('div');
+    sc.className = 'scenario';
+    let optsHtml = '';
+    s.options.forEach((opt, i) => {
+      optsHtml += `<button class="sc-opt" data-idx="${idx}" data-de="${opt.de}">${opt.de}<span class="ru">${opt.ru}</span></button>`;
+    });
+    sc.innerHTML = `
+      <div class="sc-situation">${s.sit}<span class="quote">${s.quote}</span></div>
+      <div class="sc-options">${optsHtml}</div>
+      <div class="sc-feedback" data-fb="${idx}"></div>`;
+    wrap.appendChild(sc);
+  });
+
+  wrap.addEventListener('click', e => {
+    const btn = e.target.closest('.sc-opt');
+    if (!btn) return;
+    const idx = parseInt(btn.dataset.idx);
+    const s = scenarios[idx];
+    const allBtns = btn.parentElement.querySelectorAll('.sc-opt');
+    if ([...allBtns].some(b => b.classList.contains('correct'))) return;
+    if (btn.dataset.de === s.correct) {
+      btn.classList.add('correct');
+      const fb = wrap.querySelector(`[data-fb="${idx}"]`);
+      fb.textContent = 'genau — ' + s.correctRu;
+    } else {
+      btn.classList.add('wrong');
+    }
+  });
+}
+buildScenarios();
+
+// ===== QUIZ =====
+const quizQuestions = [
+  { q: '<span class="de">der Geburtstag</span> — это...', opts: ['день рождения', 'подарок', 'праздник вообще'], correct: 0, hint: 'das Geburts(день рождения) + Tag(день)' },
+  { q: 'Как по-немецки "сюрприз"?', opts: ['das Geschenk', 'die Überraschung', 'die Note'], correct: 1, hint: 'über = над, raschen = быстро — "перехитрить"' },
+  { q: '<span class="de">teilnehmen</span> — это...', opts: ['приглашать', 'участвовать', 'праздновать'], correct: 1, hint: 'Teil = часть. Брать часть — участвовать' },
+  { q: 'Как сказать "третий" по-немецки?', opts: ['dreite', 'dritte', 'drittste'], correct: 1, hint: 'исключение из правила +te' },
+  { q: 'Друг сдаёт экзамен. Что ему сказать?', opts: ['Alles Gute!', 'Viel Spaß!', 'Viel Glück!'], correct: 2, hint: 'нужна именно удача' },
+  { q: 'Какой артикль у слова <span class="de">Mädchen</span>?', opts: ['der', 'die', 'das'], correct: 2, hint: 'все слова на -chen — das (хотя смысл женский!)' },
+  { q: 'Как по-немецки "праздновать"?', opts: ['feiern', 'lachen', 'einladen'], correct: 0, hint: 'die Feier — праздник' },
+  { q: 'Какое окончание для 25-го?', opts: ['+ te', '+ ste', '+ er'], correct: 1, hint: '25 > 20, значит +ste' },
+  { q: '<span class="de">die Note</span> — это...', opts: ['заметка', 'оценка в школе', 'нота в музыке'], correct: 1, hint: 'в учебном контексте — оценка' },
+  { q: 'На день рождения самое сердечное:', opts: ['Viel Spaß!', 'Herzlichen Glückwunsch!', 'Viel Glück!'], correct: 1, hint: 'Herz = сердце' }
+];
+let quizIdx = 0, quizScore = 0, quizAnswered = false;
+
+function renderQuizStart() {
+  document.getElementById('quiz-content').innerHTML = `
+    <div class="quiz-start">
+      <h2>Финальный тест</h2>
+      <p>Десять вопросов по словам, числительным и поздравлениям. Если ошибёшься — ничего страшного, в конце будет подсказка к каждому.</p>
+      <button class="btn-primary" id="quiz-begin">begin →</button>
+    </div>`;
+  document.getElementById('quiz-begin').addEventListener('click', () => {
+    quizIdx = 0; quizScore = 0;
+    renderQuizQ();
+  });
+}
+
+function renderQuizQ() {
+  const q = quizQuestions[quizIdx];
+  const pct = Math.round((quizIdx / quizQuestions.length) * 100);
+  document.getElementById('quiz-content').innerHTML = `
+    <div class="quiz-q">
+      <div class="q-progress">~ вопрос ${quizIdx + 1} из ${quizQuestions.length} ~</div>
+      <div class="q-bar"><div class="q-bar-fill" style="width:${pct}%"></div></div>
+      <div class="q-text">${q.q}</div>
+      <div class="q-options" id="q-opts"></div>
+      <div class="q-feedback" id="q-fb"></div>
+      <button class="q-next" id="q-next" style="display:none;">далее →</button>
+    </div>`;
+  const optsEl = document.getElementById('q-opts');
+  q.opts.forEach((opt, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'q-opt';
+    btn.innerHTML = opt;
+    btn.addEventListener('click', () => answerQuiz(i, btn));
+    optsEl.appendChild(btn);
+  });
+  quizAnswered = false;
+  document.getElementById('q-next').addEventListener('click', () => {
+    quizIdx++;
+    if (quizIdx < quizQuestions.length) renderQuizQ();
+    else renderQuizResult();
+  });
+}
+
+function answerQuiz(picked, btn) {
+  if (quizAnswered) return;
+  quizAnswered = true;
+  const q = quizQuestions[quizIdx];
+  const all = document.querySelectorAll('#q-opts .q-opt');
+  const fb = document.getElementById('q-fb');
+  if (picked === q.correct) {
+    btn.classList.add('correct');
+    quizScore++;
+    fb.textContent = 'genau! ' + q.hint;
+    fb.className = 'q-feedback good';
+  } else {
+    btn.classList.add('wrong');
+    all[q.correct].classList.add('correct');
+    fb.textContent = 'правильный ответ — ' + q.hint;
+    fb.className = 'q-feedback bad';
+  }
+  const next = document.getElementById('q-next');
+  next.textContent = quizIdx === quizQuestions.length - 1 ? 'итоги →' : 'далее →';
+  next.style.display = 'block';
+}
+
+function renderQuizResult() {
+  let msg = '', note = '';
+  if (quizScore === 10) {
+    msg = 'Безупречно. Du bist eine Sprachgenie!';
+    note = 'каждый ответ — точно. Geburtstag в Пловдиве — твой.';
+  } else if (quizScore >= 8) {
+    msg = 'Отлично — sehr gut!';
+    note = 'почти всё легло как надо. Можно идти на праздник.';
+  } else if (quizScore >= 5) {
+    msg = 'Хорошее начало.';
+    note = 'пройдись по карточкам ещё разок — и будет совсем легко.';
+  } else {
+    msg = 'Не спеши — это первое знакомство.';
+    note = 'вернись к "Прогулке" — слова там в контексте, так запоминается лучше всего.';
+  }
+  document.getElementById('quiz-content').innerHTML = `
+    <div class="quiz-result">
+      <div class="result-score">${quizScore}<span style="font-size:30px;color:var(--ink-soft)">/${quizQuestions.length}</span></div>
+      <div class="result-score-sub">~ результат ~</div>
+      <div class="result-msg">${msg}</div>
+      <div class="result-note">${note}</div>
+      <button class="btn-secondary" id="quiz-restart">пройти снова</button>
+    </div>`;
+  document.getElementById('quiz-restart').addEventListener('click', () => {
+    quizIdx = 0; quizScore = 0;
+    renderQuizStart();
+  });
+
+  if (quizScore >= 8) showCelebration(quizScore);
+}
+
+function showCelebration(score) {
+  const cel = document.getElementById('celebrate');
+  const msg = document.getElementById('celebrate-msg');
+  if (score === 10) {
+    msg.innerHTML = 'Все десять — твои.<br>Du bist die Beste, mein Mädchen!<br>один маленький Plovdiv,<br>один большой Geburtstag,<br>и ты прошла его до конца.';
+  } else {
+    msg.innerHTML = `${score} из 10 — sehr gut!<br>немецкий тебе по плечу,<br>а Пловдив подождёт<br>с тёплым кофе и амфитеатром.`;
+  }
+  cel.classList.add('show');
+  spawnConfetti();
+}
+
+function spawnConfetti() {
+  const colors = ['#c4633c', '#c89a5a', '#6b3344', '#7a8458', '#e8c98f'];
+  for (let i = 0; i < 60; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.top = -20 + 'px';
+    c.style.background = colors[Math.floor(Math.random() * colors.length)];
+    c.style.animationDuration = (2.5 + Math.random() * 2) + 's';
+    c.style.animationDelay = Math.random() * 0.6 + 's';
+    if (Math.random() > 0.5) c.style.borderRadius = '50%';
+    else c.style.transform = `rotate(${Math.random() * 360}deg)`;
+    document.getElementById('celebrate').appendChild(c);
+    setTimeout(() => c.remove(), 5000);
+  }
+}
+
+document.getElementById('celebrate-close').addEventListener('click', () => {
+  document.getElementById('celebrate').classList.remove('show');
+});
+
+renderQuizStart();
+</script>
+</body>
+</html>
